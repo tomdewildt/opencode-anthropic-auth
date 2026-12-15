@@ -1,5 +1,11 @@
 # @ex-machina/opencode-anthropic-auth
 
+## 2.0.0-next.9
+
+### Patch Changes
+
+- [#328](https://github.com/ex-machina-co/opencode-anthropic-auth/pull/328) [`8537318`](https://github.com/ex-machina-co/opencode-anthropic-auth/commit/85373188050f8e1b11bf404cfb0965d065b835fc) Thanks [@kasimeka](https://github.com/kasimeka)! - Don't block an Anthropic refresh token after network failures that returned no response. DNS lookup failures, refused connects, connection resets and timeouts are now retried with exponential backoff, and no longer brick the credential for the life of the process when the network flakes. Failures after Anthropic has answered (5xx, malformed success bodies, or a response body that fails mid-read) still use the token exactly once and block it, because Anthropic may already have rotated it.
+
 ## 2.0.0-next.8
 
 ### Patch Changes
